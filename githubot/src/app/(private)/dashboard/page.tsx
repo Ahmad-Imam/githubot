@@ -5,6 +5,7 @@ import Link from "next/link";
 import React from "react";
 import useProject from "~/hooks/use-project";
 import CommitLog from "./CommitLog";
+import AskQuestion from "./AskQuestion";
 
 export default function DashboardPage() {
   const { project } = useProject();
@@ -38,7 +39,7 @@ export default function DashboardPage() {
 
       <div className="mt-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-5">
-          AskQuestionCard MeetingCard
+          <AskQuestion />
         </div>
       </div>
 

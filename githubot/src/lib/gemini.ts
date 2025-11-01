@@ -1,5 +1,5 @@
 import { GoogleGenAI } from '@google/genai'
-
+import { Document } from '@langchain/core/documents';
 
 const geminiApiKey = process?.env?.GEMINI_API_KEY;
 if (!geminiApiKey) {
@@ -7,9 +7,9 @@ if (!geminiApiKey) {
 }
 const genAI = new GoogleGenAI({ apiKey: geminiApiKey });
 
-const model = 'gemini-2.5-flash-lite';
+const model = 'gemini-2.5-flash';
 
-const prompt = `
+const promptCommit = `
 you are an expert programmer and you are summarizing a git diff. reminder about git diff:
 for everyfile there are few metadata lines 
 like diff --git a/lib/index.js b/lib/index.js
@@ -36,17 +36,65 @@ most commits will have less comments than this example list
  DONOT INCLUDE PARTS OF THE EXAMPLE IN YOUR SUMMARY.
 
 `
+const promptCode = `
 
+You are an intelligent senior software engineer specialising in onboarding junior developers into new projects.
+
+You are onboarding a new developer and explaing to them the purpose of the file given. 
+If the file is not useful or empty, return "No summary available".
+`
 
 export const aiSummariseCommit = async (diff: string): Promise<string> => {
+    console.log('summarizing commit diff...');
     const response = await genAI.models.generateContent({
         model,
-        contents: `${prompt} + SUMMARISE THE FOLLOWING GIT DIFF:\n${diff}`,
+        contents: `${promptCommit} + SUMMARISE THE FOLLOWING GIT DIFF:\n${diff}`,
         config: {
             maxOutputTokens: 1024,
         }
     });
-
-    return response?.text ?? '';
+    console.log('commit summarization response:');
+    return response?.text ?? 'No AI commit summary available.';
 }
 
+
+export async function aiSummariseCode(doc: Document) {
+    try {
+        console.log('summarizing code for file:', doc.metadata.source);
+        const code = doc.pageContent.slice(0, 10000)
+        const response = await genAI.models.generateContent({
+            model,
+            contents: `${promptCode} +
+        The file is ${doc.metadata.source} and the code is ${code}
+        Give me the summary of the code strictly restricted to 100 words. if no summary can be made, return string "No summary available".`,
+
+        });
+
+        // console.log('code summarization response for file', doc.metadata.source, ':', response);
+
+        return response?.text ?? 'No AI code summary available.';
+    } catch (e) {
+        console.error('Error summarizing code:', e);
+        // return ''
+    }
+
+
+}
+
+
+export async function aiGenerateEmbeddings(text: string) {
+    try {
+        console.log('generating embeddings for text:');
+        const model = 'gemini-embedding-001';
+        const response = await genAI.models.embedContent({
+            model,
+            contents: text,
+        });
+        console.log('embeddings response');
+        return response?.embeddings?.[0]?.values ?? [];
+    } catch (e) {
+        console.error('Error generating embeddings:', e);
+        // return [];
+    }
+
+}

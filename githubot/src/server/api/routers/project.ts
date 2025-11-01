@@ -2,6 +2,7 @@
 import z from "zod";
 import { createTRPCRouter, privateProcedure, publicProcedure } from "../trpc";
 import { pollCommits } from "~/lib/github";
+import { indexGithubRepo } from "~/lib/github-loader";
 
 
 export const projectRouter = createTRPCRouter({
@@ -13,7 +14,7 @@ export const projectRouter = createTRPCRouter({
         })
     ).mutation(async ({ ctx, input }) => {
         console.log("create project called");
-        console.log("input:", input);
+        // console.log("input:", input);
 
         const project = await ctx.db.project.create({
             data: {
@@ -28,6 +29,8 @@ export const projectRouter = createTRPCRouter({
             }
         })
         console.log("create project called", project);
+
+        await indexGithubRepo(project.id, project.repoUrl, project.githubToken ?? '')
         await pollCommits(project.id);
 
         return project;
@@ -52,7 +55,6 @@ export const projectRouter = createTRPCRouter({
     })).query(async ({ ctx, input }) => {
 
         pollCommits(input.projectId).then().catch(console.error);
-
         const commits = await ctx.db.commit.findMany({
             where: {
                 projectId: input.projectId,

@@ -8,7 +8,7 @@ export const octokit = new Octokit({
     auth: process.env.GITHUB_TOKEN,
 })
 
-const githubUrl = 'https://github.com/docker/genai-stack';
+// const githubUrl = 'https://github.com/docker/genai-stack';
 
 
 type Response = {
@@ -20,7 +20,7 @@ type Response = {
 }
 
 export const getCommitHashes = async (githubUrl: string): Promise<Response[]> => {
-    githubUrl = 'https://github.com/docker/genai-stack';
+    // githubUrl = 'https://github.com/docker/genai-stack';
     const [_, owner, repo] = githubUrl.match(/github\.com\/([^\/]+)\/([^\/]+)/) || [];
     if (!owner || !repo) {
         throw new Error('Invalid GitHub URL');
@@ -50,19 +50,23 @@ export const pollCommits = async (projectId: string) => {
         throw new Error('Project or GitHub URL not found');
     }
     const commitHashes = await getCommitHashes(githubUrl);
+    // console.log('fetched commit hashes:', commitHashes[0]);
     const unprocessedCommits = await filterUnprocessedCommits(projectId, commitHashes);
+    // console.log('unprocessed commits:', unprocessedCommits[0]);
     const summaryResponse = await Promise.allSettled(unprocessedCommits.map(async (commit) => {
         return summariseCommit(githubUrl, commit.commitHash);
     }));
+    // console.log('commit summarization responses:', summaryResponse);
     const summaries = summaryResponse.map((response, index) => {
+        // console.log('summary response for commit', unprocessedCommits[index]?.commitHash, ':', response);
         if (response.status === 'fulfilled') {
             return response.value
         }
-        return ''
+        return 'No commit summary available';
     });
+    // console.log('creating commit with summary:', summaries[0]);
     const commits = await db.commit.createMany({
         data: summaries.map((summary, index) => {
-            console.log('creating commit with summary:', summary);
             return {
                 projectId,
                 commitHash: unprocessedCommits[index]!.commitHash,
@@ -74,7 +78,7 @@ export const pollCommits = async (projectId: string) => {
             }
         })
     })
-    console.log('process done')
+    console.log('poll commit done')
     return commits;
 }
 
@@ -120,7 +124,7 @@ async function summariseCommit(githubUrl: string, commitHash: string): Promise<s
             }
         }
     );
-
+    // console.log('fetched diff for commit', commitHash, ':', data.substring(0, 200), '...');
     return await aiSummariseCommit(data) || '';
 }
 
