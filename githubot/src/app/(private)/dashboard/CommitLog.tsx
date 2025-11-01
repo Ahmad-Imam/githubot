@@ -12,7 +12,7 @@ export default function CommitLog() {
     return <div>No project selected</div>;
   }
 
-  const { data: commits } = api.project.getCommits.useQuery({ projectId });
+  const { data: commits } = api?.project?.getCommits?.useQuery({ projectId });
 
   return (
     <div className="w-full">

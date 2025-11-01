@@ -38,8 +38,11 @@ export default function DashboardPage() {
       </div>
 
       <div className="mt-4">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-5">
-          <AskQuestion />
+        <div className="flex flex-wrap justify-between gap-4">
+          <div className="flex-2/5">
+            <AskQuestion />
+          </div>
+          <div className="flex-1/5 bg-blue-500">tests</div>
         </div>
       </div>
 
