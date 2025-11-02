@@ -8,7 +8,7 @@ import { indexGithubRepo } from "~/lib/github-loader";
 export const projectRouter = createTRPCRouter({
     createProject: privateProcedure.input(
         z.object({
-            projectName: z.string().min(1),
+            projectName: z.string(),
             repoUrl: z.string().url(),
             githubToken: z.string().optional(),
         })
@@ -51,7 +51,7 @@ export const projectRouter = createTRPCRouter({
     }),
 
     getCommits: privateProcedure.input(z.object({
-        projectId: z.string().min(1),
+        projectId: z.string(),
     })).query(async ({ ctx, input }) => {
 
         pollCommits(input.projectId).then().catch(console.error);
@@ -68,8 +68,8 @@ export const projectRouter = createTRPCRouter({
 
     saveAnswer: privateProcedure.input(
         z.object({
-            projectId: z.string().min(1),
-            question: z.string().min(1),
+            projectId: z.string(),
+            question: z.string(),
             fileReferences: z.any(),
             answer: z.string(),
         })
@@ -88,9 +88,12 @@ export const projectRouter = createTRPCRouter({
 
     getQuestions: privateProcedure.input(
         z.object({
-            projectId: z.string().min(1),
+            projectId: z.string(),
         })
     ).query(async ({ ctx, input }) => {
+        if (!ctx.user.userId || !input.projectId) {
+            return [];
+        }
         const questions = await ctx.db.question.findMany({
             where: {
                 projectId: input.projectId,
@@ -105,5 +108,38 @@ export const projectRouter = createTRPCRouter({
         });
         return questions;
     }),
+
+    archiveProject: privateProcedure.input(
+        z.object({
+            projectId: z.string(),
+        })
+    ).mutation(async ({ ctx, input }) => {
+        const archived = await ctx.db.project.update({
+            where: {
+                id: input.projectId,
+            },
+            data: {
+                deletedAt: new Date(),
+            }
+        });
+        return archived;
+    }),
+
+    getTeamMembers: privateProcedure.input(
+        z.object({
+            projectId: z.string(),
+        })
+    ).query(async ({ ctx, input }) => {
+        const userProjects = await ctx.db.userProject.findMany({
+            where: {
+                projectId: input.projectId,
+            },
+            include: {
+                user: true,
+            }
+        });
+        return userProjects;
+    }),
+
 
 });

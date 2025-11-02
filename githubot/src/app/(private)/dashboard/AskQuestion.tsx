@@ -64,11 +64,12 @@ export default function AskQuestion() {
   }
 
   return (
-    <div className="bg-green-500">
+    <div className="">
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-h-[80vh] max-w-7xl min-w-[80vw] overflow-y-scroll">
+        <DialogContent className="max-h-[80vh] max-w-xl min-w-[80vw] overflow-y-scroll">
           <DialogHeader>
-            <div className="flex justify-between gap-2">
+            <div className="mt-5 flex items-end justify-between gap-2">
+              <DialogTitle>Result:</DialogTitle>
               <Button
                 variant="outline"
                 disabled={saveAnswer.isPending}
@@ -94,10 +95,9 @@ export default function AskQuestion() {
               >
                 Save Answer
               </Button>
-              <DialogTitle>Image</DialogTitle>
             </div>
           </DialogHeader>
-          <div>Result:</div>
+
           <div data-color-mode="light" className="max-h-[60vh] overflow-y-auto">
             <MDEditor.Markdown
               source={answer}
@@ -121,7 +121,7 @@ export default function AskQuestion() {
       </Dialog>
 
       <div className="h-8"></div>
-      <Card className="w-2/4">
+      <Card className="">
         <CardHeader>
           <CardTitle>Ask a question</CardTitle>
         </CardHeader>
@@ -133,7 +133,7 @@ export default function AskQuestion() {
               onChange={(e) => setQuestion(e.target.value)}
             />
             <div className="h-4"></div>
-            <Button className="w-full" type="submit" disabled={loading}>
+            <Button className="max-w-lg" type="submit" disabled={loading}>
               Ask Githubot
             </Button>
           </form>

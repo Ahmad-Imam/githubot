@@ -24,7 +24,7 @@ export default function CodeReference({ fileReferences }: CodeReferenceProps) {
     <div className="max-w-[70vw]">
       <h1>Files used</h1>
       <Tabs value={activeTab}>
-        <div className="flex gap-2 overflow-scroll rounded-md bg-gray-200 p-1">
+        <div className="flex gap-2 overflow-scroll rounded-md p-1">
           {fileReferences.map((file) => (
             <Button
               key={file.fileName}

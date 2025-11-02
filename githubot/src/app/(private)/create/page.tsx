@@ -3,6 +3,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { Button } from "~/components/ui/button";
+import { Card, CardContent } from "~/components/ui/card";
 import { Input } from "~/components/ui/input";
 import useRefetch from "~/hooks/use-refetch";
 
@@ -34,43 +35,44 @@ export default function CreatePage(): React.JSX.Element {
   }
 
   return (
-    <div className="flex h-full items-center justify-center gap-12">
-      <div>
-        Githubot
-        <div>
-          <h1 className="text-2xl font-semibold">Link Your Github Repo</h1>
-          <p className="text-muted-foreground text-sm">
-            Enter url to link it to githubot
-          </p>
-        </div>
-        <div>
-          <form
-            onSubmit={handleSubmit(onSubmit)}
-            className="flex flex-col gap-4"
-          >
-            <Input
-              type="text"
-              required
-              placeholder="Github Repo URL"
-              {...register("repoUrl", { required: true })}
-            />
-            <Input
-              type="text"
-              required
-              placeholder="Project Name"
-              {...register("projectName", { required: true })}
-            />
-            <Input
-              type="text"
-              placeholder="Github Token"
-              {...register("githubToken")}
-            />
-            <Button type="submit" disabled={createProject.isPending}>
-              {createProject.isPending ? "Creating..." : "Create Project"}
-            </Button>
-          </form>
-        </div>
-      </div>
+    <div className="flex h-full items-center justify-center gap-12 bg-white">
+      <Card>
+        <CardContent>
+          <div>
+            <h1 className="text-2xl font-semibold">Link Your Github Repo</h1>
+            <p className="text-muted-foreground text-sm">
+              Enter url to link it to Githubot
+            </p>
+          </div>
+          <div>
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              className="my-4 flex flex-col gap-4"
+            >
+              <Input
+                type="text"
+                required
+                placeholder="Github Repo URL"
+                {...register("repoUrl", { required: true })}
+              />
+              <Input
+                type="text"
+                required
+                placeholder="Project Name"
+                {...register("projectName", { required: true })}
+              />
+              <Input
+                type="text"
+                placeholder="Github Token"
+                {...register("githubToken")}
+              />
+              <Button type="submit" disabled={createProject.isPending}>
+                {createProject.isPending ? "Creating..." : "Create Project"}
+              </Button>
+            </form>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }

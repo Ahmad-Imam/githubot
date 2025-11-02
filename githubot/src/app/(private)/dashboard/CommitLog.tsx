@@ -17,7 +17,6 @@ export default function CommitLog() {
   return (
     <div className="w-full">
       <div className="relative">
-        {/* continuous vertical line connecting avatars */}
         <span
           aria-hidden
           className="absolute top-0 bottom-0 left-4 w-px bg-gray-200"

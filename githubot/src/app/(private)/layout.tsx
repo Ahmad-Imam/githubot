@@ -18,7 +18,7 @@ export default function SideBarLayout({ children }: LayoutProps) {
           <UserButton />
         </div>
         <div className="h-4"></div>
-        <div className="border-sidebar-border h-[calc(100vh-6rem)] overflow-y-scroll rounded-md border bg-gray-300 p-4 shadow">
+        <div className="border-sidebar-border h-[calc(100vh-6rem)] overflow-y-scroll rounded-md border p-4 shadow">
           {children}
         </div>
       </main>
