@@ -15,8 +15,13 @@ import {
 import { Textarea } from "~/components/ui/textarea";
 import useProject from "~/hooks/use-project";
 import { readStreamableValue } from "@ai-sdk/rsc";
+
+import MDEditor from "@uiw/react-md-editor";
 import { set } from "date-fns";
-import { se } from "date-fns/locale";
+import CodeReference from "./CodeReference";
+import { api } from "~/trpc/react";
+import { toast } from "sonner";
+import useRefetch from "~/hooks/use-refetch";
 
 export default function AskQuestion() {
   const { project } = useProject();
@@ -31,8 +36,16 @@ export default function AskQuestion() {
 
   const [answer, setAnswer] = useState<string>("");
 
+  const saveAnswer = api.project.saveAnswer.useMutation();
+
+  const refetch = useRefetch();
+
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+
+    setLoading(true);
+    setAnswer("");
+    setFileReferences([]);
     if (!project?.id) return;
     setOpen(true);
 
@@ -51,20 +64,59 @@ export default function AskQuestion() {
   }
 
   return (
-    <div>
+    <div className="bg-green-500">
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent>
+        <DialogContent className="max-h-[80vh] max-w-7xl min-w-[80vw] overflow-y-scroll">
           <DialogHeader>
-            <DialogTitle>Image</DialogTitle>
+            <div className="flex justify-between gap-2">
+              <Button
+                variant="outline"
+                disabled={saveAnswer.isPending}
+                onClick={() => {
+                  saveAnswer.mutate(
+                    {
+                      projectId: project?.id!,
+                      question,
+                      fileReferences,
+                      answer,
+                    },
+                    {
+                      onSuccess: (data) => {
+                        toast.success("Answer saved successfully");
+                        refetch();
+                      },
+                      onError: (error) => {
+                        toast.error("Failed to save answer: " + error.message);
+                      },
+                    },
+                  );
+                }}
+              >
+                Save Answer
+              </Button>
+              <DialogTitle>Image</DialogTitle>
+            </div>
           </DialogHeader>
           <div>Result:</div>
-          {answer}
-          <h1>Files used</h1>
-          {fileReferences?.map((file) => (
-            <div key={file.fileName}>
-              <h2>{file.fileName}</h2>
-            </div>
-          ))}
+          <div data-color-mode="light" className="max-h-[60vh] overflow-y-auto">
+            <MDEditor.Markdown
+              source={answer}
+              style={{
+                backgroundColor: "transparent",
+                color: "black",
+                border: "none",
+              }}
+              className="h-full! max-h-[40vh] w-full overflow-scroll p-4"
+            />
+          </div>
+
+          <div className="h-8"></div>
+
+          <CodeReference fileReferences={fileReferences} />
+
+          <Button type="button" onClick={() => setOpen(false)}>
+            Close
+          </Button>
         </DialogContent>
       </Dialog>
 
@@ -81,7 +133,7 @@ export default function AskQuestion() {
               onChange={(e) => setQuestion(e.target.value)}
             />
             <div className="h-4"></div>
-            <Button className="w-full" type="submit">
+            <Button className="w-full" type="submit" disabled={loading}>
               Ask Githubot
             </Button>
           </form>

@@ -66,4 +66,44 @@ export const projectRouter = createTRPCRouter({
         return commits;
     }),
 
+    saveAnswer: privateProcedure.input(
+        z.object({
+            projectId: z.string().min(1),
+            question: z.string().min(1),
+            fileReferences: z.any(),
+            answer: z.string(),
+        })
+    ).mutation(async ({ ctx, input }) => {
+        const saved = await ctx.db.question.create({
+            data: {
+                projectId: input.projectId,
+                question: input.question,
+                fileReferences: input.fileReferences,
+                answer: input?.answer,
+                userId: ctx.user.userId!,
+            }
+        });
+        return saved;
+    }),
+
+    getQuestions: privateProcedure.input(
+        z.object({
+            projectId: z.string().min(1),
+        })
+    ).query(async ({ ctx, input }) => {
+        const questions = await ctx.db.question.findMany({
+            where: {
+                projectId: input.projectId,
+                userId: ctx.user.userId!,
+            },
+            include: {
+                user: true,
+            },
+            orderBy: {
+                createdAt: 'desc',
+            }
+        });
+        return questions;
+    }),
+
 });

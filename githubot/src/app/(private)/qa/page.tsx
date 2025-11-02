@@ -1,56 +1,93 @@
-import { auth } from "@clerk/nextjs/server";
+"use client";
+
 import React from "react";
-import { aiGenerateEmbeddings, aiSummariseCommit } from "~/lib/gemini";
-import { pollCommits } from "~/lib/github";
-import { loadGithubRepo } from "~/lib/github-loader";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "~/components/ui/sheet";
+import useProject from "~/hooks/use-project";
+import { api } from "~/trpc/react";
+import AskQuestion from "../dashboard/AskQuestion";
+import MDEditor from "@uiw/react-md-editor";
+import CodeReference from "../dashboard/CodeReference";
 
-export default async function QAPage() {
-  // const commits = await pollCommits("cmhc7ekoj0006qt0l1prrgf5k");
-  // console.log("commits", commits);
+export default function QAPage() {
+  const { projectId } = useProject();
 
-  const diff = `
+  const { data: questions } = api.project.getQuestions.useQuery({
+    projectId: projectId!,
+  });
 
-  diff --git a/docker-compose.yml b/docker-compose.yml
-index b879a4982..bc5da27c1 100644
---- a/docker-compose.yml
-+++ b/docker-compose.yml
-@@ -1,11 +1,22 @@
- services:
- 
--  llm:
-+  llm: &llm
-     image: ollama/ollama:latest
-     profiles: ["linux"]
-     networks:
-       - net
- 
-+  llm-gpu:
-+    <<: *llm
-+    profiles: ["linux-gpu"]
-+    deploy:
-+      resources:
-+        reservations:
-+          devices:
-+            - driver: nvidia
-+              count: all
-+              capabilities: [gpu]
-+
-   pull-model:
-     image: genai-stack/pull-model:latest
-     build:
- `;
+  const [questionIndex, setQuestionIndex] = React.useState(0);
+  const question = questions?.[questionIndex];
 
-  console.log("summarising diff...");
-  // const res = await aiSummariseCommit(diff);
-  // console.log(res);
+  return (
+    <Sheet>
+      <AskQuestion />
+      <div className="h-4"></div>
+      <div className="text-xl font-semibold">Saved Questions</div>
+      <div className="h-2"></div>
 
-  // const res = await loadGithubRepo(
-  //   "https://github.com/Ahmad-Imam/Pytorch-practice",
-  // );
+      <div className="flex flex-col gap-4">
+        {questions?.map((q, index) => (
+          <div key={q.id} className="rounded-md border p-4">
+            <SheetTrigger onClick={() => setQuestionIndex(index)}>
+              <div className="shadow-border flex items-center gap-4 rounded-lg bg-white p-4">
+                <img
+                  src={q.user.imageUrl ?? ""}
+                  className="rounded-full"
+                  height={30}
+                  width={30}
+                />
 
-  // console.log(res);
+                <div className="flex flex-col text-left">
+                  <div className="flex items-center gap-2">
+                    <p className="line-clamp-1 text-lg font-medium text-gray-700">
+                      {q.question}
+                    </p>
+                    <span className="text-xs whitespace-nowrap text-gray-400">
+                      {q.createdAt.toLocaleDateString()}
+                    </span>
+                  </div>
 
-  // const res = await aiGenerateEmbeddings("hello world");
-  // console.log(res);
-  return <div>QA page</div>;
+                  <div className="line-clamp-1 text-sm text-gray-800">
+                    {q.answer || "No answer saved."}
+                  </div>
+                </div>
+              </div>
+            </SheetTrigger>
+          </div>
+        ))}
+      </div>
+
+      {question && (
+        <SheetContent className="h-[80vh] overflow-scroll p-4 sm:max-w-[80vw]">
+          <SheetHeader>
+            <SheetTitle>Question: {question.question}</SheetTitle>
+            <div data-color-mode="light">
+              <MDEditor.Markdown
+                source={question.answer || "No answer saved."}
+                className="max-h-[70vh] overflow-y-auto"
+              />
+            </div>
+
+            <CodeReference
+              fileReferences={
+                Array.isArray(question.fileReferences)
+                  ? (question.fileReferences as {
+                      fileName: string;
+                      sourceCode: string;
+                      summary: string;
+                    }[])
+                  : []
+              }
+            />
+          </SheetHeader>
+        </SheetContent>
+      )}
+    </Sheet>
+  );
 }

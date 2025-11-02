@@ -26,6 +26,7 @@ model User {
     credits Int @default(200)
 
     userProjects UserProject[]
+    questions    Question[]
 }
 
 model Project {
@@ -38,9 +39,9 @@ model Project {
     repoUrl     String
     githubToken String?
 
-    userProjects UserProject[]
-    commits      Commit[]
-
+    userProjects        UserProject[]
+    commits             Commit[]
+    questions           Question[]
     SourceCodeEmbedding SourceCodeEmbedding[]
 }
 
@@ -87,4 +88,20 @@ model SourceCodeEmbedding {
 
     projectId String
     project   Project @relation(fields: [projectId], references: [id])
+}
+
+model Question {
+    id        String   @id @default(cuid())
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    project   Project @relation(fields: [projectId], references: [id])
+    projectId String
+
+    question       String
+    answer         String
+    fileReferences Json?
+
+    userId String
+    user   User   @relation(fields: [userId], references: [id])
 }
