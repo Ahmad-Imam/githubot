@@ -61,9 +61,7 @@ export default function QA() {
                           <p className="line-clamp-1 text-lg font-medium">
                             {q.question}
                           </p>
-                          <span className="text-xs whitespace-nowrap">
-                            {q.createdAt.toLocaleDateString()}
-                          </span>
+                          <span className="text-xs whitespace-nowrap"></span>
                         </div>
 
                         <div className="line-clamp-1 text-sm">

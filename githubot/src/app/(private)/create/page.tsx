@@ -5,7 +5,7 @@ import CreateProjectForm from "./CreateProjectForm";
 
 export default function CreatePage(): React.JSX.Element {
   return (
-    <div className="flex h-full items-center justify-center gap-12 bg-white">
+    <div className="flex h-full items-center justify-center gap-12">
       <Card className="w-2xl">
         <CardContent>
           <div>

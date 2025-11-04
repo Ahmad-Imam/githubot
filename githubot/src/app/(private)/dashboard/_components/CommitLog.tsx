@@ -43,7 +43,7 @@ export default function CommitLog() {
                           {commit.commitAuthorName}
                         </span>{" "}
                         <span className="inline-flex items-center">
-                          committed on {commit.commitDate.toLocaleDateString()}{" "}
+                          committed
                           <ExternalLink className="ml-1 size-4" />
                         </span>
                       </Link>
