@@ -1,6 +1,5 @@
 "use client";
-import { url } from "inspector";
-import { Bot, CpuIcon, CreditCard, LayoutDashboard, Plus } from "lucide-react";
+import { BookOpenText, Bot, LayoutDashboard, Plus, User2 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React from "react";
@@ -15,6 +14,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarTrigger,
 } from "~/components/ui/sidebar";
 import useProject from "~/hooks/use-project";
 
@@ -25,82 +25,89 @@ export default function AppSidebar() {
   const items = [
     { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
     { title: "Q&A", url: "/qa", icon: Bot },
-    { title: "Settings", url: "/settings", icon: CpuIcon },
-    { title: "Billing", url: "/billing", icon: CreditCard },
   ];
 
   return (
-    <Sidebar collapsible="icon" variant="floating">
-      <SidebarHeader>Logo</SidebarHeader>
+    <div className="">
+      <div className="bg-primary text-secondary m-2 mt-4 rounded-md border shadow-sm md:hidden">
+        <SidebarTrigger />
+      </div>
+      <Sidebar collapsible="icon" variant="floating">
+        <SidebarHeader className="flex w-full flex-row justify-between self-center py-4">
+          <BookOpenText />
+          <SidebarTrigger>Menu</SidebarTrigger>
+        </SidebarHeader>
 
-      <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Application</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {items.map((item) => (
-                <SidebarMenuItem key={item.url}>
-                  <SidebarMenuButton
-                    asChild
-                    className={`${
-                      pathname === item.url
-                        ? "bg-primary hover:bg-primary text-secondary hover:text-secondary"
-                        : ""
-                    }`}
-                  >
-                    <Link
-                      href={item.url}
-                      className={`flex w-full items-center px-2 py-1`}
-                    >
-                      <item.icon className="mr-2 h-4 w-4" />
-                      <span>{item.title}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarGroupLabel>Application</SidebarGroupLabel>
 
-        <SidebarGroup>
-          <SidebarGroupLabel>Projects</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {projects &&
-                projects.length !== 0 &&
-                projects.map((item) => (
-                  <SidebarMenuItem key={item.repoUrl}>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {items.map((item) => (
+                  <SidebarMenuItem key={item.url}>
                     <SidebarMenuButton
                       asChild
                       className={`${
-                        projectId === item.id
+                        pathname === item.url
                           ? "bg-primary hover:bg-primary text-secondary hover:text-secondary"
                           : ""
                       }`}
-                      onClick={() => setProjectId(item.id)}
                     >
                       <Link
-                        href={"/dashboard"}
+                        href={item.url}
                         className={`flex w-full items-center px-2 py-1`}
                       >
-                        <span>{item.projectName}</span>
+                        <item.icon className="mr-2 h-4 w-4" />
+                        <span>{item.title}</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
 
-              <SidebarMenuItem>
-                <Link href="/create" className="w-full">
-                  <Button variant="outline" className="my-4">
-                    <Plus className="mr-2 h-4 w-4" />
-                    Create Project
-                  </Button>
-                </Link>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-      </SidebarContent>
-    </Sidebar>
+          <SidebarGroup>
+            <SidebarGroupLabel>Projects</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {projects &&
+                  projects.length !== 0 &&
+                  projects.map((item) => (
+                    <SidebarMenuItem key={item.repoUrl}>
+                      <SidebarMenuButton
+                        asChild
+                        className={`${
+                          projectId === item.id
+                            ? "bg-primary hover:bg-primary text-secondary hover:text-secondary"
+                            : ""
+                        }`}
+                        onClick={() => setProjectId(item.id)}
+                      >
+                        <Link
+                          href={"/dashboard"}
+                          className={`flex w-full items-center px-2 py-1`}
+                        >
+                          <span>{item.projectName}</span>
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
+
+                <SidebarMenuItem>
+                  <Link href="/create" className="w-full">
+                    <Button variant="outline" className="my-4">
+                      <Plus className="mr-2 h-4 w-4" />
+                      Create Project
+                    </Button>
+                  </Link>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+    </div>
   );
 }

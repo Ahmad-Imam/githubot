@@ -13,8 +13,7 @@ export default function SideBarLayout({ children }: LayoutProps) {
       <AppSidebar />
       <main className="m-2 w-full">
         <div className="border-sidebar-border bg-sidebar mb-4 flex w-full justify-between gap-2 rounded-md border p-2 px-4 shadow">
-          {/* <SearchBar /> */}
-          <div>asd</div>
+          <div>Githubot</div>
           <UserButton />
         </div>
         <div className="h-4"></div>

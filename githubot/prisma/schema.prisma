@@ -23,8 +23,6 @@ model User {
 
     email String @unique
 
-    credits Int @default(200)
-
     userProjects UserProject[]
     questions    Question[]
 }

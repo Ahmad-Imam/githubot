@@ -14,26 +14,31 @@ export const projectRouter = createTRPCRouter({
         })
     ).mutation(async ({ ctx, input }) => {
         console.log("create project called");
-        // console.log("input:", input);
 
-        const project = await ctx.db.project.create({
-            data: {
-                projectName: input.projectName,
-                repoUrl: input.repoUrl,
-                githubToken: input.githubToken,
-                userProjects: {
-                    create: {
-                        userId: ctx.user.userId!,
+        try {
+            const project = await ctx.db.project.create({
+                data: {
+                    projectName: input.projectName,
+                    repoUrl: input.repoUrl,
+                    githubToken: input.githubToken,
+                    userProjects: {
+                        create: {
+                            userId: ctx.user.userId!,
+                        }
                     }
                 }
-            }
-        })
-        console.log("create project called", project);
+            })
+            console.log("create project called", project);
 
-        await indexGithubRepo(project.id, project.repoUrl, project.githubToken ?? '')
-        await pollCommits(project.id);
+            await indexGithubRepo(project.id, project.repoUrl, project.githubToken ?? '')
+            await pollCommits(project.id);
 
-        return project;
+            return project;
+        } catch (e) {
+            console.error("Error creating project:", e);
+            throw new Error("Failed to create project");
+        }
+
     }),
 
     getProjects: privateProcedure.query(async ({ ctx }) => {

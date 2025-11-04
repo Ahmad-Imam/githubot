@@ -47,39 +47,47 @@ export const getCommitHashes = async (githubUrl: string): Promise<Response[]> =>
 export const pollCommits = async (projectId: string) => {
     const { project, githubUrl } = await fetchProjectGithubUrl(projectId);
     if (!project || !githubUrl) {
-        throw new Error('Project or GitHub URL not found');
+        console.error('Project or GitHub URL not found');
+        return;
     }
     const commitHashes = await getCommitHashes(githubUrl);
-    // console.log('fetched commit hashes:', commitHashes[0]);
+
     const unprocessedCommits = await filterUnprocessedCommits(projectId, commitHashes);
-    // console.log('unprocessed commits:', unprocessedCommits[0]);
+
     const summaryResponse = await Promise.allSettled(unprocessedCommits.map(async (commit) => {
         return summariseCommit(githubUrl, commit.commitHash);
     }));
-    // console.log('commit summarization responses:', summaryResponse);
+
     const summaries = summaryResponse.map((response, index) => {
-        // console.log('summary response for commit', unprocessedCommits[index]?.commitHash, ':', response);
         if (response.status === 'fulfilled') {
             return response.value
         }
         return 'No commit summary available';
     });
-    // console.log('creating commit with summary:', summaries[0]);
-    const commits = await db.commit.createMany({
-        data: summaries.map((summary, index) => {
-            return {
-                projectId,
-                commitHash: unprocessedCommits[index]!.commitHash,
-                commitMessage: unprocessedCommits[index]!.commitMessage,
-                commitAuthorName: unprocessedCommits[index]!.commitAuthorName,
-                commitAuthorAvatarUrl: unprocessedCommits[index]!.commitAuthorAvatarUrl,
-                commitDate: new Date(unprocessedCommits[index]!.commitDate),
-                summary
-            }
+
+
+    try {
+        const commits = await db.commit.createMany({
+            data: summaries.map((summary, index) => {
+                return {
+                    projectId,
+                    commitHash: unprocessedCommits[index]!.commitHash,
+                    commitMessage: unprocessedCommits[index]!.commitMessage,
+                    commitAuthorName: unprocessedCommits[index]!.commitAuthorName,
+                    commitAuthorAvatarUrl: unprocessedCommits[index]!.commitAuthorAvatarUrl,
+                    commitDate: new Date(unprocessedCommits[index]!.commitDate),
+                    summary
+                }
+            })
         })
-    })
-    console.log('poll commit done')
-    return commits;
+        console.log('poll commit done')
+        return commits;
+    } catch (err) {
+        console.error('error creating commit summaries:', err);
+        return [];
+    }
+
+
 }
 
 async function fetchProjectGithubUrl(projectId: string): Promise<{ project: any, githubUrl: string }> {

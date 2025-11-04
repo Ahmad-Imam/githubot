@@ -22,7 +22,7 @@ export default function CommitLog() {
           className="absolute top-0 bottom-0 left-4 w-px bg-gray-200"
         />
         <ul className="space-y-6">
-          {commits?.length != 0 &&
+          {commits?.length != 0 ? (
             commits?.map((commit, idx) => (
               <li key={commit.id} className="relative flex items-start gap-4">
                 <img
@@ -59,7 +59,12 @@ export default function CommitLog() {
                   </pre>
                 </div>
               </li>
-            ))}
+            ))
+          ) : (
+            <div className="p-4 text-center text-gray-500">
+              No commits found.
+            </div>
+          )}
         </ul>
       </div>
     </div>

@@ -5,23 +5,36 @@ import { db } from "~/server/db";
 
 export async function loadGithubRepo(githubUrl: string, githubToken?: string) {
     console.log('loading github repo:', githubUrl);
-    const loader = new GithubRepoLoader(githubUrl, {
-        accessToken: githubToken || '',
-        branch: 'main',
-        recursive: true,
-        unknown: 'warn',
-        ignoreFiles: ['**.md', '**.json', '**.yml', '**.yaml', '**.gitignore', '**.dockerfile', '**.lock', '**.txt', 'package-lock.json', 'README.md', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lockb'],
 
-    });
+    try {
+        const loader = new GithubRepoLoader(githubUrl, {
+            accessToken: githubToken || '',
+            branch: 'main',
+            recursive: true,
+            unknown: 'warn',
+            ignoreFiles: ['**.md', '**.json', '**.yml', '**.yaml', '**.gitignore', '**.dockerfile', '**.lock', '**.txt', 'package-lock.json', 'README.md', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lockb'],
 
-    const docs = await loader.load();
-    return docs;
+        });
+
+        const docs = await loader.load();
+        return docs;
+    } catch (e) {
+        console.error('error loading github repo:', e);
+        return [];
+    }
+
 }
 
 
 
 export async function indexGithubRepo(projectId: string, githubUrl: string, githubToken?: string) {
     const docs = await loadGithubRepo(githubUrl, githubToken);
+
+    if (!docs || docs.length === 0) {
+        console.error('No documents loaded from GitHub repo.');
+        return;
+    }
+
     const allEmbeddings = await generateEmbeddings(docs);
 
     if (!allEmbeddings || allEmbeddings.length === 0) {
@@ -82,8 +95,13 @@ export async function indexGithubRepo(projectId: string, githubUrl: string, gith
     }
 }
 
-export async function generateEmbeddings(docs: any[]) {
+export async function generateEmbeddings(docs?: any[]): Promise<any[]> {
     try {
+        if (!docs || docs.length === 0) {
+            console.warn('No documents provided to generateEmbeddings.');
+            return [];
+        }
+
         const embeddings = await Promise.all(
             docs.map(async (doc) => {
                 const summaryRaw = await aiSummariseCode(doc);
@@ -106,6 +124,7 @@ export async function generateEmbeddings(docs: any[]) {
     }
     catch (e) {
         console.error('error generating embeddings:', e);
+        return [];
     }
 
 }
