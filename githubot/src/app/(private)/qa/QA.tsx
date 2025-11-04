@@ -48,7 +48,7 @@ export default function QA() {
               questions?.map((q, index) => (
                 <div key={q.id} className="rounded-md border p-4">
                   <SheetTrigger onClick={() => setQuestionIndex(index)}>
-                    <div className="shadow-border flex items-center gap-4 rounded-lg bg-white p-4">
+                    <div className="shadow-border bg-primary flex items-center gap-4 rounded-lg p-4 text-white">
                       <img
                         src={q.user.imageUrl ?? ""}
                         className="rounded-full"
@@ -58,15 +58,15 @@ export default function QA() {
 
                       <div className="flex flex-col text-left">
                         <div className="flex items-center gap-2">
-                          <p className="line-clamp-1 text-lg font-medium text-gray-700">
+                          <p className="line-clamp-1 text-lg font-medium">
                             {q.question}
                           </p>
-                          <span className="text-xs whitespace-nowrap text-gray-400">
+                          <span className="text-xs whitespace-nowrap">
                             {q.createdAt.toLocaleDateString()}
                           </span>
                         </div>
 
-                        <div className="line-clamp-1 text-sm text-gray-800">
+                        <div className="line-clamp-1 text-sm">
                           {q.answer || "No answer saved."}
                         </div>
                       </div>
@@ -78,7 +78,7 @@ export default function QA() {
           </div>
 
           {question && (
-            <SheetContent className="h-[80vh] overflow-scroll p-4 sm:max-w-[80vw]">
+            <SheetContent className="h-[80vh] overflow-scroll bg-white p-4 sm:max-w-[80vw]">
               <SheetHeader>
                 <SheetTitle>Question: {question.question}</SheetTitle>
                 <div data-color-mode="light">

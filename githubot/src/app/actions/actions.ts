@@ -54,7 +54,7 @@ export async function askQuestionAction(question: string, projectId: string) {
     `;
 
     (async () => {
-        const { textStream } = await streamText({ model: google('gemini-2.5-flash'), prompt })
+        const { textStream } = streamText({ model: google('gemini-2.0-flash-lite'), prompt })
         for await (const delta of textStream) stream.update(delta)
         stream.done()
     })()

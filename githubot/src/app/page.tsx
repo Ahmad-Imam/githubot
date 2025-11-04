@@ -56,7 +56,10 @@ export default function Home() {
                 <SignInButton mode="modal">
                   <Button size="lg">Get started</Button>
                 </SignInButton>
-                <Link href="https://github.com" target="_blank">
+                <Link
+                  href="https://github.com/Ahmad-Imam/githubot"
+                  target="_blank"
+                >
                   <Button size="lg" variant="outline">
                     <Github className="mr-2 h-4 w-4" />
                     View on GitHub

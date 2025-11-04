@@ -29,18 +29,24 @@ export default function AppSidebar() {
 
   return (
     <div className="">
-      <div className="bg-primary text-secondary m-2 mt-4 rounded-md border shadow-sm md:hidden">
+      <div className="bg-primary m-2 mt-4 rounded-md border text-white shadow-sm md:hidden">
         <SidebarTrigger />
       </div>
       <Sidebar collapsible="icon" variant="floating">
         <SidebarHeader className="flex w-full flex-row justify-between self-center py-4">
-          <BookOpenText />
-          <SidebarTrigger>Menu</SidebarTrigger>
+          <div>
+            <SidebarTrigger>Menu</SidebarTrigger>
+            <Link href={"/"}>
+              <BookOpenText />
+            </Link>
+          </div>
         </SidebarHeader>
 
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>Application</SidebarGroupLabel>
+            <SidebarGroupLabel className="font-bold text-white">
+              Application
+            </SidebarGroupLabel>
 
             <SidebarGroupContent>
               <SidebarMenu>
@@ -50,7 +56,7 @@ export default function AppSidebar() {
                       asChild
                       className={`${
                         pathname === item.url
-                          ? "bg-primary hover:bg-primary text-secondary hover:text-secondary"
+                          ? "bg-primary hover:bg-primary hover:text-secondary text-white"
                           : ""
                       }`}
                     >
@@ -69,7 +75,9 @@ export default function AppSidebar() {
           </SidebarGroup>
 
           <SidebarGroup>
-            <SidebarGroupLabel>Projects</SidebarGroupLabel>
+            <SidebarGroupLabel className="font-bold text-white">
+              Projects
+            </SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {projects &&
@@ -80,7 +88,7 @@ export default function AppSidebar() {
                         asChild
                         className={`${
                           projectId === item.id
-                            ? "bg-primary hover:bg-primary text-secondary hover:text-secondary"
+                            ? "bg-primary hover:bg-primary hover:text-secondary text-white"
                             : ""
                         }`}
                         onClick={() => setProjectId(item.id)}

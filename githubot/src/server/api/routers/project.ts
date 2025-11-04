@@ -13,7 +13,7 @@ export const projectRouter = createTRPCRouter({
             githubToken: z.string().optional(),
         })
     ).mutation(async ({ ctx, input }) => {
-        console.log("create project called");
+
 
         try {
             const project = await ctx.db.project.create({
@@ -28,7 +28,7 @@ export const projectRouter = createTRPCRouter({
                     }
                 }
             })
-            console.log("create project called", project);
+
 
             await indexGithubRepo(project.id, project.repoUrl, project.githubToken ?? '')
             await pollCommits(project.id);

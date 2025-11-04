@@ -29,7 +29,7 @@ export default function CodeReference({ fileReferences }: CodeReferenceProps) {
             <Button
               key={file.fileName}
               onClick={() => setActiveTab(file.fileName)}
-              className={`text-muted-foreground hover:bg-muted rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors ${activeTab === file.fileName ? "bg-primary text-primary-foreground" : ""} `}
+              className={`hover:bg-muted rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap text-black transition-colors ${activeTab === file.fileName ? "bg-primary text-primary-foreground" : ""} `}
             >
               {file.fileName}
             </Button>

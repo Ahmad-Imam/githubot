@@ -43,11 +43,8 @@ export default function ArchiveButton() {
   return (
     <>
       <AlertDialog>
-        <AlertDialogTrigger>
-          {" "}
-          <Button variant="destructive" size={"sm"}>
-            Archive Project
-          </Button>
+        <AlertDialogTrigger className="rounded-md bg-red-500 px-4 py-2 text-white">
+          Archive Project
         </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>

@@ -49,13 +49,10 @@ export default function AskQuestion() {
     if (!project?.id) return;
     setOpen(true);
 
-    console.log("Question submitted:", question);
-
     const { output, filesUsed } = await askQuestionAction(question, project.id);
     setFileReferences(filesUsed);
 
     for await (const delta of readStreamableValue(output)) {
-      console.log("Received delta:", delta);
       if (delta) {
         setAnswer((prev) => prev + delta);
       }
@@ -114,7 +111,11 @@ export default function AskQuestion() {
 
           <CodeReference fileReferences={fileReferences} />
 
-          <Button type="button" onClick={() => setOpen(false)}>
+          <Button
+            type="button"
+            onClick={() => setOpen(false)}
+            className="max-w-xs"
+          >
             Close
           </Button>
         </DialogContent>
@@ -123,7 +124,7 @@ export default function AskQuestion() {
       <div className="h-8"></div>
       <Card className="">
         <CardHeader>
-          <CardTitle>Ask a question</CardTitle>
+          <CardTitle className="text-white">Ask a question</CardTitle>
         </CardHeader>
         <CardContent>
           <form onSubmit={(e) => handleSubmit(e)}>
@@ -131,6 +132,7 @@ export default function AskQuestion() {
               placeholder="Which file starts the application"
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
+              className="bg-gray-300"
             />
             <div className="h-4"></div>
             <Button className="max-w-lg" type="submit" disabled={loading}>

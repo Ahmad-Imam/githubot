@@ -80,7 +80,7 @@ export const pollCommits = async (projectId: string) => {
                 }
             })
         })
-        console.log('poll commit done')
+
         return commits;
     } catch (err) {
         console.error('error creating commit summaries:', err);
