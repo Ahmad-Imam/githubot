@@ -40,10 +40,6 @@ Sample project joining link: https://githubot-three.vercel.app/join/cmhkn7wvy006
 | :----------------------------------------------------------------------------------------------------------------: |
 |                                                    _QA SCREEN_                                                     |
 
-| <img src="https://github.com/user-attachments/assets/83423096-a9e7-4346-af7e-ac2b14cc3ec6" width=100% height=100%> |
-| :----------------------------------------------------------------------------------------------------------------: |
-|                                                 _Question SCREEN_                                                  |
-
 | <img src="https://github.com/user-attachments/assets/ab1e8ed2-4fa8-427a-aaa4-14549bd7458c" width=100% height=100%> |
 | :----------------------------------------------------------------------------------------------------------------: |
 |                                               _Answer Screen SCREEN_                                               |
