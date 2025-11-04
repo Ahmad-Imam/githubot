@@ -103,7 +103,7 @@ export default function QA() {
         </Sheet>
       ) : (
         <p className="text-muted-foreground mt-2">
-          Please select or create a project to view the dashboard.
+          Please select or create a project to view the qa.
         </p>
       )}
     </div>

@@ -34,6 +34,7 @@ export default function Dashboard() {
                     The project is linked to{" "}
                     <Link
                       href={project?.repoUrl ?? ""}
+                      target="_blank"
                       className="inline-flex items-center text-white/80 hover:underline"
                     >
                       {project?.repoUrl}

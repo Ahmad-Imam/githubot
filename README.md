@@ -2,11 +2,13 @@
 
 ## Welcome to Githubot.
 
-Live:
+Live: https://githubot-three.vercel.app/
 
 ## Information
 
-Githubot is an AI assistant for your github repository. It uses LLM and RAG for providing answers from the repository. The application is built using Next.js, TRPC, PostgresDB and Prisma. Initial repo template created using T3 Stack. Authentication done using Clerk
+Githubot is an AI assistant for your github repository. It uses LLM and RAG for providing answers from the repository. The application is built using Next.js, TRPC, PostgresDB and Prisma. Initial repo template created using T3 Stack. Authentication done using Clerk.
+
+Sample project joining link: https://githubot-three.vercel.app/join/cmhkn7wvy006tqtrq0yooxy56
 
 ## Frontend Instructions
 
