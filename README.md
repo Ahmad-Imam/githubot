@@ -4,11 +4,23 @@
 
 Live: https://githubot-three.vercel.app/
 
+If live link is not working please refer to the Demo video
+
 ## Information
 
 Githubot is an AI assistant for your github repository. It uses LLM and RAG for providing answers from the repository. The application is built using Next.js, TRPC, PostgresDB and Prisma. Initial repo template created using T3 Stack. Authentication done using Clerk.
 
 Sample project joining link: https://githubot-three.vercel.app/join/cmhkn7wvy006tqtrq0yooxy56
+
+### Note about Gemini free tier
+
+**Warning:** Gemini’s free tier has strict rate limits. Parsing large repositories can exceed those limits and fail.
+
+Recommendations:
+
+- Test with small repositories or a limited subset of files.
+- Exclude large folders (node_modules, .git, dist/build).
+- Limit file types or sample files to reduce total tokens.
 
 ## Frontend Instructions
 
@@ -29,6 +41,10 @@ Sample project joining link: https://githubot-three.vercel.app/join/cmhkn7wvy006
 4. Login via google to create or modify anything on the website.
 
 5. You can archive a project to remove it for everyone permanently.
+
+## Demo
+
+https://github.com/user-attachments/assets/5583d8e4-49bc-43f6-b387-d221d5c1139c
 
 ## Sample Screenshots
 
